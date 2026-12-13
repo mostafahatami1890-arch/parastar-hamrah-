@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#087f75">
+  <meta name="description" content="پرستار همراه؛ راهنمای آموزشی مراقبت ایمن">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <title>پرستار همراه | Nurse Companion</title>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">✚</span><div><h1>پرستار همراه</h1><small>Nurse Companion</small></div></div>
+  <span class="badge">نسخه آزمایشی</span>
+</header>
+<main>
+  <section class="hero">
+    <span class="eyebrow">همراه آگاهی و مراقبت ایمن</span>
+    <h2>دانش مراقبت،<br>همیشه همراه شماست</h2>
+    <p>مطالب آموزشی عمومی برای آشنایی با مراقبت از بیمار و سالمند. این برنامه جایگزین پزشک یا پرستار دارای صلاحیت نیست.</p>
+    <a class="primary" href="#services">مشاهده بخش‌ها</a>
+  </section>
+  <section class="section" id="services">
+    <div class="section-title"><div><span class="eyebrow">دسترسی سریع</span><h2>بخش‌های برنامه</h2></div></div>
+    <div class="grid">
+      <button class="card" data-page="firstaid"><span class="icon">＋</span><b>کمک‌های اولیه</b><small>اقدامات عمومی و ایمنی</small></button>
+      <button class="card" data-page="elder"><span class="icon">♡</span><b>مراقبت از سالمند</b><small>راحتی، ایمنی و احترام</small></button>
+      <button class="card" data-page="meds"><span class="icon">▤</span><b>آگاهی دارویی</b><small>مصرف ایمن دارو</small></button>
+      <button class="card" data-page="vitals"><span class="icon">♥</span><b>علائم حیاتی</b><small>آشنایی با اندازه‌گیری</small></button>
+      <button class="card" data-page="home"><span class="icon">⌂</span><b>مراقبت در منزل</b><small>آماده‌سازی محیط امن</small></button>
+      <button class="card" data-page="about"><span class="icon">ⓘ</span><b>درباره برنامه</b><small>هدف و راه‌های استفاده</small></button>
+    </div>
+  </section>
+  <section class="section info">
+    <h2>چه زمانی کمک فوری لازم است؟</h2>
+    <p>در صورت دشواری شدید تنفس، بیهوشی، درد شدید قفسه سینه، نشانه‌های سکته یا خونریزی شدید، فوراً با اورژانس محل زندگی تماس بگیرید. منتظر پاسخ این برنامه نمانید.</p>
+  </section>
+  <section class="section panel" id="contentPanel" hidden>
+    <button class="back" id="backBtn">← بازگشت</button>
+    <span class="eyebrow">راهنمای آموزشی</span><h2 id="pageTitle"></h2><div id="pageBody"></div>
+  </section>
+</main>
+<footer>© ۲۰۲۶ پرستار همراه · نسخه آزمایشی ۱.۰</footer>
+<script src="app.js"></script>
+</body>
+</html>
