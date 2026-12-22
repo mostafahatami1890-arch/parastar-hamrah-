@@ -3,11 +3,6 @@ on:
   workflow_dispatch:
   push:
     branches: [ main ]
-    paths:
-      - 'app/**'
-      - '*.gradle'
-      - 'gradle.properties'
-      - '.github/workflows/**'
 jobs:
   build:
     runs-on: ubuntu-latest
