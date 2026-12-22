@@ -4,6 +4,10 @@ import android.app.Activity;
 import android.os.Bundle;
 import android.graphics.Color;
 import android.graphics.Typeface;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.widget.ImageView;
+import java.net.URL;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
@@ -48,6 +52,20 @@ public class MainActivity extends Activity {
 
     private void showHome() {
         base("همراه آموزشی و راهنمای خدمات پرستاری");
+        ImageView nursePhoto = new ImageView(this);
+        nursePhoto.setAdjustViewBounds(true);
+        nursePhoto.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        LinearLayout.LayoutParams photoParams = new LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT, 520);
+        photoParams.setMargins(0, 10, 0, 14);
+        root.addView(nursePhoto, photoParams);
+        new Thread(() -> {
+            try {
+                URL photoUrl = new URL("https://raw.githubusercontent.com/mostafahatami1890-arch/parastar-hamrah-/main/nurse-home-care.jpg");
+                Bitmap photo = BitmapFactory.decodeStream(photoUrl.openStream());
+                runOnUiThread(() -> nursePhoto.setImageBitmap(photo));
+            } catch (Exception ignored) { }
+        }).start();
         root.addView(label("به برنامه پرستار همراه خوش آمدید. از بخش‌های زیر انتخاب کنید:", 16, Color.DKGRAY, false));
         addCard("💊  آشنایی با گروه‌های دارویی", "داروها");
         addCard("🩹  آشنایی با انواع پانسمان", "پانسمان‌ها");
