@@ -55,27 +55,28 @@ public class MainActivity extends Activity {
         base("همراه آموزشی و راهنمای خدمات پرستاری");
         ImageView nursePhoto = new ImageView(this);
         nursePhoto.setAdjustViewBounds(true);
-        nursePhoto.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        nursePhoto.setScaleType(ImageView.ScaleType.FIT_CENTER);
         LinearLayout.LayoutParams photoParams = new LinearLayout.LayoutParams(
-            LinearLayout.LayoutParams.MATCH_PARENT, 520);
+            LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
         photoParams.setMargins(0, 10, 0, 14);
-        root.addView(nursePhoto, photoParams);
-        new Thread(() -> {
-            try (InputStream input = getAssets().open("nurse-home-care.jpg.b64");
-                 ByteArrayOutputStream output = new ByteArrayOutputStream()) {
-                byte[] buffer = new byte[8192];
-                int count;
-                while ((count = input.read(buffer)) != -1) {
-                    output.write(buffer, 0, count);
-                }
-                byte[] imageBytes = android.util.Base64.decode(
-                    output.toString("UTF-8"), android.util.Base64.DEFAULT);
-                Bitmap photo = BitmapFactory.decodeByteArray(imageBytes, 0, imageBytes.length);
-                runOnUiThread(() -> nursePhoto.setImageBitmap(photo));
-            } catch (Exception error) {
-                android.util.Log.e("ParastarHamrah", "Unable to load bundled home photo", error);
+        try (InputStream input = getAssets().open("nurse-home-care.jpg.b64");
+             ByteArrayOutputStream output = new ByteArrayOutputStream()) {
+            byte[] buffer = new byte[8192];
+            int count;
+            while ((count = input.read(buffer)) != -1) output.write(buffer, 0, count);
+            byte[] imageBytes = android.util.Base64.decode(output.toByteArray(), android.util.Base64.DEFAULT);
+            Bitmap photo = BitmapFactory.decodeByteArray(imageBytes, 0, imageBytes.length);
+            if (photo != null) {
+                nursePhoto.setImageBitmap(photo);
+                root.addView(nursePhoto, photoParams);
+            } else {
+                root.addView(label("تصویر صفحه اصلی قابل بارگذاری نیست.", 14, Color.RED, true));
+                android.util.Log.e("ParastarHamrah", "BitmapFactory returned null for bundled home photo");
             }
-        }).start();
+        } catch (Exception error) {
+            root.addView(label("خطا در نمایش تصویر صفحه اصلی.", 14, Color.RED, true));
+            android.util.Log.e("ParastarHamrah", "Unable to load bundled home photo", error);
+        }
         root.addView(label("به برنامه پرستار همراه خوش آمدید. از بخش‌های زیر انتخاب کنید:", 16, Color.DKGRAY, false));
         addCard("💊  آشنایی با گروه‌های دارویی", "داروها");
         addCard("🩹  آشنایی با انواع پانسمان", "پانسمان‌ها");
