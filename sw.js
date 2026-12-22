@@ -1,4 +1,4 @@
-const CACHE_NAME = 'parastar-hamrah-v2';
+const CACHE_NAME = 'parastar-hamrah-v3';
 const FILES_TO_CACHE = [
   './',
   './index.html',
