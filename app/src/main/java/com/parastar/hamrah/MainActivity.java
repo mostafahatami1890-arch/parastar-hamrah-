@@ -7,7 +7,8 @@ import android.graphics.Typeface;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.widget.ImageView;
-import java.net.URL;
+import java.io.InputStream;
+import java.io.ByteArrayOutputStream;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
@@ -60,11 +61,20 @@ public class MainActivity extends Activity {
         photoParams.setMargins(0, 10, 0, 14);
         root.addView(nursePhoto, photoParams);
         new Thread(() -> {
-            try {
-                URL photoUrl = new URL("https://raw.githubusercontent.com/mostafahatami1890-arch/parastar-hamrah-/main/nurse-home-care.jpg");
-                Bitmap photo = BitmapFactory.decodeStream(photoUrl.openStream());
+            try (InputStream input = getAssets().open("nurse-home-care.jpg.b64");
+                 ByteArrayOutputStream output = new ByteArrayOutputStream()) {
+                byte[] buffer = new byte[8192];
+                int count;
+                while ((count = input.read(buffer)) != -1) {
+                    output.write(buffer, 0, count);
+                }
+                byte[] imageBytes = android.util.Base64.decode(
+                    output.toString("UTF-8"), android.util.Base64.DEFAULT);
+                Bitmap photo = BitmapFactory.decodeByteArray(imageBytes, 0, imageBytes.length);
                 runOnUiThread(() -> nursePhoto.setImageBitmap(photo));
-            } catch (Exception ignored) { }
+            } catch (Exception error) {
+                android.util.Log.e("ParastarHamrah", "Unable to load bundled home photo", error);
+            }
         }).start();
         root.addView(label("به برنامه پرستار همراه خوش آمدید. از بخش‌های زیر انتخاب کنید:", 16, Color.DKGRAY, false));
         addCard("💊  آشنایی با گروه‌های دارویی", "داروها");
