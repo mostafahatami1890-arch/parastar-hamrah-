@@ -1,5 +1,60 @@
-<img src="nurse-home-care.jpg" alt="پرستار در حال پانسمان بیمار">
- به کنترل تهوع.</li><li><b>داروهای تنفسی:</b> مانند داروهای استنشاقی که روش صحیح استفاده اهمیت دارد.</li><li><b>داروهای دیابت و هورمونی:</b> نیازمند نسخه، آموزش و پایش تخصصی هستند.</li></ul>
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123b55">
+<meta name="description" content="پرستار همراه؛ مرجع آموزشی مراقبت ایمن و ابزارهای محاسباتی آموزشی">
+<title>پرستار همراه | Nurse Companion</title>
+<style>
+:root{--navy:#123b55;--blue:#176b87;--teal:#168b83;--pale:#eef7f8;--ink:#183443;--muted:#607782;--white:#fff;--line:#dce9ec;--gold:#f2bd55}
+*{box-sizing:border-box}body{margin:0;background:#f4f8fa;color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.9}
+header{background:linear-gradient(120deg,#123b55,#176b87);color:#fff;padding:18px max(18px,calc((100% - 1100px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:15px;background:#fff;color:var(--teal);display:grid;place-items:center;font-size:30px;font-weight:bold}
+h1{font-size:21px;margin:0}header small{opacity:.85}
+main{max-width:1100px;margin:auto;padding:20px}
+.hero{background:#fff;border-radius:24px;overflow:hidden;display:grid;grid-template-columns:1.1fr .9fr;box-shadow:0 10px 35px #153d5512;margin:8px 0 24px}
+.hero-copy{padding:clamp(22px,5vw,48px);align-self:center}.eyebrow{color:var(--teal);font-weight:bold;font-size:13px}
+h2{color:var(--navy);margin:5px 0 12px;font-size:clamp(22px,4vw,30px)}.hero p{color:var(--muted);margin:8px 0 20px}
+.hero img{width:100%;height:100%;min-height:260px;max-height:390px;object-fit:cover}
+.btn{display:inline-block;background:var(--teal);color:white;text-decoration:none;border:0;border-radius:12px;padding:10px 18px;font:inherit;font-weight:bold;cursor:pointer}
+.section-title{display:flex;justify-content:space-between;align-items:end;margin:25px 2px 14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;text-align:right;cursor:pointer;color:var(--ink);font:inherit;box-shadow:0 5px 18px #153d5508;transition:.15s}
+.card:hover{transform:translateY(-2px);border-color:#9ac8ce}.icon{width:44px;height:44px;border-radius:14px;background:var(--pale);display:grid;place-items:center;font-size:24px;margin-bottom:10px}
+.card b{display:block;color:var(--navy);font-size:17px}.card small{color:var(--muted)}
+.panel{display:none;background:white;border:1px solid var(--line);border-radius:20px;padding:22px;margin-top:22px;box-shadow:0 8px 25px #153d550a}
+.panel.active{display:block}.back{border:0;background:var(--pale);color:var(--navy);border-radius:10px;padding:8px 13px;font:inherit;cursor:pointer}
+.note{background:#fff7e8;border-right:4px solid var(--gold);padding:12px 14px;border-radius:10px;color:#664b1d;margin:15px 0}
+.info-list{padding-right:22px}.info-list li{margin:7px 0}
+label{display:block;font-weight:bold;margin:12px 0 4px}input,select{width:100%;max-width:440px;padding:12px;border:1px solid #bfd0d7;border-radius:10px;font:inherit;background:white}
+.result{font-weight:bold;color:var(--teal);margin-top:12px;min-height:28px}
+footer{text-align:center;color:var(--muted);padding:28px 12px;font-size:13px}
+@media(max-width:720px){.hero{grid-template-columns:1fr}.hero img{min-height:210px;max-height:260px;grid-row:1}.grid{grid-template-columns:repeat(2,1fr)}main{padding:14px}}
+@media(max-width:420px){.grid{grid-template-columns:1fr}.card{padding:16px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">✚</div><div><h1>پرستار همراه</h1><small>Nurse Companion</small></div></div><span>آموزش • آگاهی • مراقبت ایمن</span></header>
+<main>
+<section class="hero">
+ <div class="hero-copy"><span class="eyebrow">همراه آگاهی و مراقبت ایمن</span><h2>دانش مراقبت،<br>همیشه همراه شماست</h2>
+ <p>مجموعه‌ای آموزشی برای آشنایی با داروها، پانسمان‌ها، اتصالات و مراقبت‌های پرستاری، همراه با ابزارهای محاسباتی آموزشی.</p>
+ <a class="btn" href="#sections">مشاهده بخش‌ها</a></div>
+ <img src="https://mostafahatami1890-arch.github.io/parastar-hamrah-/nurse-home-care.jpg" alt="عکس واقعی پرستار همراه در حال پانسمان بیمار" loading="eager" referrerpolicy="no-referrer">
+</section>
+<div class="section-title" id="sections"><div><span class="eyebrow">دسترسی سریع</span><h2>بخش‌های برنامه</h2></div></div>
+<section class="grid">
+<button class="card" data-open="meds"><span class="icon">💊</span><b>انواع داروها</b><small>گروه‌های دارویی و نکات ایمنی</small></button>
+<button class="card" data-open="dressings"><span class="icon">🩹</span><b>انواع پانسمان‌ها</b><small>آشنایی با دسته‌بندی و کاربردها</small></button>
+<button class="card" data-open="lines"><span class="icon">🔗</span><b>انواع اتصالات</b><small>شناخت تجهیزات و مراقبت ایمن</small></button>
+<button class="card" data-open="nursing"><span class="icon">🩺</span><b>اقدامات پرستاری</b><small>اصول عمومی و ایمنی بیمار</small></button>
+<button class="card" data-open="dose"><span class="icon">🧮</span><b>محاسبات دارویی</b><small>تبدیل واحد و محاسبه آموزشی</small></button>
+<button class="card" data-open="drip"><span class="icon">💧</span><b>محاسبه قطره سرم</b><small>ابزار آموزشی محاسبه سرعت جریان</small></button>
+</section>
+<section class="panel" id="meds"><button class="back">← بازگشت</button><span class="eyebrow">راهنمای آموزشی</span><h2>انواع داروها</h2>
+<p>داروها بر اساس اثر و کاربرد به گروه‌های مختلف تقسیم می‌شوند. نمونه‌های زیر فقط برای شناخت عمومی هستند:</p>
+<ul class="info-list"><li><b>ضد درد و تب:</b> برای کاهش درد یا تب؛ انتخاب و مقدار مصرف به سن، شرایط فرد و فرآورده بستگی دارد.</li><li><b>ضد میکروب‌ها:</b> شامل آنتی‌بیوتیک‌ها و داروهای ضدویروس و ضدقارچ؛ مصرف خودسرانه می‌تواند زیان‌آور باشد.</li><li><b>داروهای قلب و فشار خون:</b> برای شرایط مشخص قلبی‌عروقی و با پایش مناسب تجویز می‌شوند.</li><li><b>داروهای گوارشی:</b> مانند گروه‌های کاهنده اسید یا کمک‌کننده به کنترل تهوع.</li><li><b>داروهای تنفسی:</b> مانند داروهای استنشاقی که روش صحیح استفاده اهمیت دارد.</li><li><b>داروهای دیابت و هورمونی:</b> نیازمند نسخه، آموزش و پایش تخصصی هستند.</li></ul>
 <div class="note">نام دارو، شکل دارویی، قدرت، حساسیت‌ها، تداخل‌ها و دستور نسخه باید پیش از هر مصرف بررسی شود. این صفحه فهرست تجویز یا توصیه مصرف نیست.</div></section>
 <section class="panel" id="dressings"><button class="back">← بازگشت</button><span class="eyebrow">راهنمای آموزشی</span><h2>انواع پانسمان‌ها</h2>
 <ul class="info-list"><li><b>گاز استریل:</b> پوشش ساده برای محافظت و جذب ترشحات کم تا متوسط.</li><li><b>پانسمان غیرچسبنده:</b> برای کاهش چسبیدن پانسمان به سطح زخم.</li><li><b>فوم:</b> برای جذب ترشحات در برخی زخم‌ها.</li><li><b>هیدروکلوئید:</b> پانسمان بسته که در شرایط مشخص و زخم مناسب کاربرد دارد.</li><li><b>آلژینات:</b> جاذب ترشحات؛ انتخاب آن به وضعیت زخم وابسته است.</li><li><b>فیلم شفاف:</b> پوشش نازک برای محافظت از برخی نواحی و امکان مشاهده سطح.</li></ul>
