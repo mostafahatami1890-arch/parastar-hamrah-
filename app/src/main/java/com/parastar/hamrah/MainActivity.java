@@ -16,6 +16,7 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
+// Home screen uses the restored bundled nursing photo asset.
 public class MainActivity extends Activity {
     private LinearLayout root;
     private final int navy = Color.rgb(20, 65, 92);
