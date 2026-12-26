@@ -11,6 +11,12 @@ import java.io.InputStream;
 import java.io.ByteArrayOutputStream;
 import android.view.Gravity;
 import android.content.Intent;
+import android.net.Uri;
+import androidx.core.content.FileProvider;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
 import android.view.View;
 import android.widget.Button;
 import android.widget.LinearLayout;
@@ -67,7 +73,8 @@ public class MainActivity extends Activity {
             }
         } catch(Exception e) { android.util.Log.e("ParastarHamrah","Home image error",e); }
         root.addView(label("برای مطالعه، یکی از بخش‌های زیر را انتخاب کنید:",16,ink,false));
-        addActionButton("📤 ارسال و معرفی برنامه", () -> shareText("پرستار همراه | همراه آموزشی و راهنمای خدمات پرستاری\\nنسخه وب و اطلاعات پروژه: https://mostafahatami1890-arch.github.io/parastar-hamrah-/\\nبرای دریافت نسخه اندروید، از سازنده برنامه فایل نصب را دریافت کنید."));
+        addActionButton("📦 ارسال فایل نصب برنامه برای دوستان", () -> shareAppApk());
+        addActionButton("📤 ارسال لینک معرفی برنامه", () -> shareText("پرستار همراه | همراه آموزشی و راهنمای خدمات پرستاری\\nhttps://mostafahatami1890-arch.github.io/parastar-hamrah-/"));
         addCard("💊 داروها و گروه‌های دارویی","داروها");
         addCard("🩹 انواع پانسمان و مراقبت زخم","پانسمان‌ها");
         addCard("🔗 اتصالات و تجهیزات پزشکی","اتصالات");
@@ -88,6 +95,41 @@ public class MainActivity extends Activity {
         p.setMargins(0, 8, 0, 4);
         root.addView(b, p);
         b.setOnClickListener(v -> action.run());
+    }
+
+
+    private void shareAppApk() {
+        File apkCopy = new File(getCacheDir(), "apk/ParastarHamrah.apk");
+        File folder = apkCopy.getParentFile();
+        if (folder == null || (!folder.exists() && !folder.mkdirs())) {
+            shareError("ساخت پوشه فایل اشتراک‌گذاری ممکن نشد.");
+            return;
+        }
+        try (FileInputStream in = new FileInputStream(getApplicationInfo().sourceDir);
+             FileOutputStream out = new FileOutputStream(apkCopy, false)) {
+            byte[] buffer = new byte[8192];
+            int count;
+            while ((count = in.read(buffer)) != -1) out.write(buffer, 0, count);
+            out.flush();
+            Uri uri = FileProvider.getUriForFile(this, getPackageName() + ".fileprovider", apkCopy);
+            Intent send = new Intent(Intent.ACTION_SEND);
+            send.setType("application/vnd.android.package-archive");
+            send.putExtra(Intent.EXTRA_STREAM, uri);
+            send.putExtra(Intent.EXTRA_SUBJECT, "فایل نصب پرستار همراه");
+            send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            startActivity(Intent.createChooser(send, "ارسال فایل نصب پرستار همراه با"));
+        } catch (Exception e) {
+            android.util.Log.e("ParastarHamrah", "APK share failed", e);
+            shareError("آماده‌سازی فایل نصب انجام نشد. لطفاً دوباره تلاش کنید.");
+        }
+    }
+
+    private void shareError(String message) {
+        new android.app.AlertDialog.Builder(this)
+            .setTitle("اشتراک‌گذاری برنامه")
+            .setMessage(message)
+            .setPositiveButton("باشه", null)
+            .show();
     }
 
     private void shareText(String text) {
