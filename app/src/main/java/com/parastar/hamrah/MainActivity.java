@@ -79,7 +79,26 @@ public class MainActivity extends Activity {
     }
 
     private void addActionButton(String title, Runnable action) {
-        Button b=new Button(this); b.setText(title); b.setAllCaps(false); b.setTextColor(Color.WHITE);\n        b.setBackgroundTintList(android.content.res.ColorStateList.valueOf(navy));\n        LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-1,-2); p.setMargins(0,8,0,4);\n        root.addView(b,p); b.setOnClickListener(v->action.run());\n    }\n\n    private void shareText(String text) {\n        Intent send=new Intent(Intent.ACTION_SEND); send.setType("text/plain");\n        send.putExtra(Intent.EXTRA_SUBJECT,"پرستار همراه"); send.putExtra(Intent.EXTRA_TEXT,text);\n        startActivity(Intent.createChooser(send,"ارسال با"));\n    }\n\n    private void addCard(String title, final String section) {
+        Button b = new Button(this);
+        b.setText(title);
+        b.setAllCaps(false);
+        b.setTextColor(Color.WHITE);
+        b.setBackgroundTintList(android.content.res.ColorStateList.valueOf(navy));
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, -2);
+        p.setMargins(0, 8, 0, 4);
+        root.addView(b, p);
+        b.setOnClickListener(v -> action.run());
+    }
+
+    private void shareText(String text) {
+        Intent send = new Intent(Intent.ACTION_SEND);
+        send.setType("text/plain");
+        send.putExtra(Intent.EXTRA_SUBJECT, "پرستار همراه");
+        send.putExtra(Intent.EXTRA_TEXT, text);
+        startActivity(Intent.createChooser(send, "ارسال با"));
+    }
+
+    private void addCard(String title, final String section) {
         Button b=new Button(this); b.setText(title); b.setTextSize(16); b.setTextColor(Color.WHITE);
         b.setAllCaps(false); b.setBackgroundTintList(android.content.res.ColorStateList.valueOf(teal));
         LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-1,-2); p.setMargins(0,8,0,4);
