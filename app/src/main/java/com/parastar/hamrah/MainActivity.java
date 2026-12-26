@@ -10,6 +10,7 @@ import android.widget.ImageView;
 import java.io.InputStream;
 import java.io.ByteArrayOutputStream;
 import android.view.Gravity;
+import android.content.Intent;
 import android.view.View;
 import android.widget.Button;
 import android.widget.LinearLayout;
@@ -66,6 +67,7 @@ public class MainActivity extends Activity {
             }
         } catch(Exception e) { android.util.Log.e("ParastarHamrah","Home image error",e); }
         root.addView(label("برای مطالعه، یکی از بخش‌های زیر را انتخاب کنید:",16,ink,false));
+        addActionButton("📤 ارسال و معرفی برنامه", () -> shareText("پرستار همراه | همراه آموزشی و راهنمای خدمات پرستاری\\nنسخه وب و اطلاعات پروژه: https://mostafahatami1890-arch.github.io/parastar-hamrah-/\\nبرای دریافت نسخه اندروید، از سازنده برنامه فایل نصب را دریافت کنید."));
         addCard("💊 داروها و گروه‌های دارویی","داروها");
         addCard("🩹 انواع پانسمان و مراقبت زخم","پانسمان‌ها");
         addCard("🔗 اتصالات و تجهیزات پزشکی","اتصالات");
@@ -76,7 +78,7 @@ public class MainActivity extends Activity {
         root.addView(label("مطالب این برنامه آموزشی و عمومی‌اند؛ برای تشخیص، انتخاب دارو، دوز، درمان یا انجام کار بالینی به پزشک/داروساز و آموزش حرفه‌ای مراجعه کنید.",13,Color.rgb(150,70,30),false));
     }
 
-    private void addCard(String title, final String section) {
+    private void addActionButton(String title, Runnable action) {\n        Button b=new Button(this); b.setText(title); b.setAllCaps(false); b.setTextColor(Color.WHITE);\n        b.setBackgroundTintList(android.content.res.ColorStateList.valueOf(navy));\n        LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-1,-2); p.setMargins(0,8,0,4);\n        root.addView(b,p); b.setOnClickListener(v->action.run());\n    }\n\n    private void shareText(String text) {\n        Intent send=new Intent(Intent.ACTION_SEND); send.setType("text/plain");\n        send.putExtra(Intent.EXTRA_SUBJECT,"پرستار همراه"); send.putExtra(Intent.EXTRA_TEXT,text);\n        startActivity(Intent.createChooser(send,"ارسال با"));\n    }\n\n    private void addCard(String title, final String section) {
         Button b=new Button(this); b.setText(title); b.setTextSize(16); b.setTextColor(Color.WHITE);
         b.setAllCaps(false); b.setBackgroundTintList(android.content.res.ColorStateList.valueOf(teal));
         LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-1,-2); p.setMargins(0,8,0,4);
@@ -169,7 +171,7 @@ public class MainActivity extends Activity {
 
     private void showTopic(String section, Topic topic) {
         base(topic.title);
-        root.addView(label(topic.body,16,ink,false));
+        root.addView(label(topic.body,16,ink,false));\n        addActionButton("📤 ارسال این مطلب", () -> shareText("پرستار همراه | "+section+"\\n"+topic.title+"\\n\\n"+topic.body+"\\n\\nمطالب آموزشی عمومی: https://mostafahatami1890-arch.github.io/parastar-hamrah-/"));
         root.addView(label("یادآوری ایمنی: این مطلب برای آشنایی عمومی است و جایگزین دستورالعمل مرکز درمانی، نظر پزشک یا داروساز و آموزش عملی تحت نظارت نیست.",13,Color.rgb(150,70,30),false));
         Button back=new Button(this); back.setText("بازگشت به "+section); back.setAllCaps(false);
         back.setOnClickListener(v->showSection(section)); root.addView(back);
