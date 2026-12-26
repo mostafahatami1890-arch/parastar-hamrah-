@@ -10,27 +10,20 @@ android {
         applicationId 'com.parastar.hamrah'
         minSdk 23
         targetSdk 35
-        versionCode 2
-        versionName '1.1'
-    }
-
-    signingConfigs {
-        release {
-            def storePath = System.getenv('ANDROID_KEYSTORE_PATH')
-            if (storePath) {
-                storeFile file(storePath)
-                storePassword System.getenv('ANDROID_KEYSTORE_PASSWORD')
-                keyAlias System.getenv('ANDROID_KEY_ALIAS')
-                keyPassword System.getenv('ANDROID_KEY_PASSWORD')
-            }
-        }
+        versionCode 3
+        versionName '1.2'
     }
 
     buildTypes {
         release {
-            signingConfig signingConfigs.release
+            // Use the same development certificate as debug so the test APK
+            // can be updated on the same phone without a signature mismatch.
+            signingConfig signingConfigs.debug
             minifyEnabled false
         }
     }
 }
-dependencies { implementation 'androidx.core:core:1.15.0' }
+
+dependencies {
+    implementation 'androidx.core:core:1.15.0'
+}
